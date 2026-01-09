@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoSec | Dice Game</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS ΜΟΝΟ για το παιχνίδι */
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            padding: 20px;
+        }
+
+        .dice-container {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        /* Σχεδίαση Ζαριού με CSS */
+        .die {
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(76, 201, 240, 0.5); /* Cyan glow */
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            padding: 10px;
+            gap: 5px;
+            transition: transform 0.5s ease;
+        }
+
+        .dot {
+            background-color: #1a1a2e; /* Dark blue dots */
+            border-radius: 50%;
+            align-self: center;
+            justify-self: center;
+            width: 15px;
+            height: 15px;
+            display: none; /* Κρυφές αρχικά */
+        }
+
+        /* Logic εμφάνισης τελειών ανάλογα με τον αριθμό (face-X) */
+        /* Center dot (1, 3, 5) */
+        .face-1 .dot:nth-child(5),
+        .face-3 .dot:nth-child(5),
+        .face-5 .dot:nth-child(5) { display: block; }
+
+        /* Top Left & Bottom Right (2, 3, 4, 5, 6) */
+        .face-2 .dot:nth-child(1), .face-2 .dot:nth-child(9),
+        .face-3 .dot:nth-child(1), .face-3 .dot:nth-child(9),
+        .face-4 .dot:nth-child(1), .face-4 .dot:nth-child(9),
+        .face-5 .dot:nth-child(1), .face-5 .dot:nth-child(9),
+        .face-6 .dot:nth-child(1), .face-6 .dot:nth-child(9) { display: block; }
+
+        /* Top Right & Bottom Left (4, 5, 6) */
+        .face-4 .dot:nth-child(3), .face-4 .dot:nth-child(7),
+        .face-5 .dot:nth-child(3), .face-5 .dot:nth-child(7),
+        .face-6 .dot:nth-child(3), .face-6 .dot:nth-child(7) { display: block; }
+
+        /* Middle Left & Middle Right (6) */
+        .face-6 .dot:nth-child(4), .face-6 .dot:nth-child(6) { display: block; }
+
+        /* Animation class */
+        .rolling {
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-15deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .result-msg {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-weight: bold;
+            min-height: 2em; /* Κρατάει χώρο για να μην χοροπηδάει το layout */
+        }
+        
+        .win { color: #4cc9f0; }
+        .lose { color: #ff4d4d; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CryptoSec</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="game.html" class="active">Dice Game</a></li>
+        </ul>
+    </nav>
+
+    <div class="game-area">
+        <h1 style="margin-bottom: 30px; color: #4cc9f0;">Crypto Dice Roll</h1>
+        
+        <div class="dice-container">
+            <div class="die face-1" id="die1">
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <div class="die face-1" id="die2">
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="rollDice()">ROLL THE DICE</button>
+
+        <p class="result-msg" id="resultText">Πάτα το κουμπί για να παίξεις!</p>
+    </div>
+
+    <script>
+        function rollDice() {
+            const die1 = document.getElementById('die1');
+            const die2 = document.getElementById('die2');
+            const resultText = document.getElementById('resultText');
+
+            // Προσθήκη animation class
+            die1.classList.add('rolling');
+            die2.classList.add('rolling');
+            resultText.innerText = "Rolling...";
+            resultText.className = "result-msg"; // Reset χρωμάτων
+
+            // Καθυστέρηση 500ms για να φανεί το animation
+            setTimeout(() => {
+                // Αφαίρεση animation
+                die1.classList.remove('rolling');
+                die2.classList.remove('rolling');
+
+                // Γεννήτρια τυχαίων αριθμών 1-6
+                const val1 = Math.floor(Math.random() * 6) + 1;
+                const val2 = Math.floor(Math.random() * 6) + 1;
+
+                // Αλλαγή των κλάσεων για να εμφανιστούν οι σωστές τελείες (face-X)
+                die1.className = 'die face-' + val1;
+                die2.className = 'die face-' + val2;
+
+                // Υπολογισμός Συνόλου
+                const sum = val1 + val2;
+
+                // Έλεγχος Ζυγός/Μονός
+                if (sum % 2 === 0) {
+                    resultText.innerText = `Έφερες ${val1} + ${val2} = ${sum} (Ζυγός). Συγχαρητήρια, κέρδισες!`;
+                    resultText.classList.add('win');
+                } else {
+                    resultText.innerText = `Έφερες ${val1} + ${val2} = ${sum} (Μονός). Έχασες, προσπάθησε ξανά!`;
+                    resultText.classList.add('lose');
+                }
+
+            }, 500); // Χρόνος που διαρκεί το animation
+        }
+    </script>
+
+</body>
+</html>

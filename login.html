@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoSec | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Στυλ για τα μηνύματα επιτυχίας/λάθους */
+        #message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            display: none; /* Κρυφό αρχικά */
+        }
+        .success { background-color: #4cc9f0; color: #1a1a2e; }
+        .error { background-color: #ff4d4d; color: white; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CryptoSec</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html" class="active">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="game.html">Dice Game</a></li> 
+        </ul>
+    </nav>
+
+    <div class="form-container">
+        <div class="form-box">
+            <h2>Secure Login</h2>
+            <form id="loginForm">
+                <div id="message"></div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn full-width">Login</button>
+            </form>
+            <p class="switch-page">Don't have an account? <a href="register.html">Register here</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Javascript Logic
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Αποτρέπει την ανανέωση της σελίδας
+
+            // Hardcoded Credentials
+            const validEmail = "admin@cryptosec.com";
+            const validPass = "password123";
+
+            // Λήψη τιμών από τα inputs
+            const emailInput = document.getElementById('email').value;
+            const passInput = document.getElementById('password').value;
+            const messageBox = document.getElementById('message');
+
+            // Έλεγχος
+            if (emailInput === validEmail && passInput === validPass) {
+                // Επιτυχία
+                messageBox.textContent = "Επιτυχής σύνδεση! Καλωσήρθες.";
+                messageBox.className = "success";
+                messageBox.style.display = "block";
+                
+            
+            } else {
+                // Αποτυχία
+                messageBox.textContent = "Λάθος email ή κωδικός πρόσβασης.";
+                messageBox.className = "error";
+                messageBox.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+</html>
